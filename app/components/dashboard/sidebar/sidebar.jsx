@@ -13,6 +13,7 @@ import {
 import MenuLink from './menuLink/menuLink';
 import Image from 'next/image';
 import classes from './sidebar.module.css';
+import { auth, signOut } from '@/auth';
 
 const menuItems = [
   {
@@ -77,20 +78,24 @@ const menuItems = [
   },
 ];
 
-function Sidebar() {
+async function Sidebar() {
+  const session = await auth();
+  const user = session?.user;
   return (
     <div className={classes.container}>
       <div className={classes.user}>
         <Image
           className={classes.userImage}
-          src="/noavatar.png"
+          src={user?.img || '/noavatar.png'}
           alt=""
           width="50"
           height="50"
         />
         <div className={classes.userDetail}>
-          <span className={classes.username}>John Joe</span>
-          <span className={classes.userTitle}>Administrator</span>
+          <span className={classes.username}>{user?.username}</span>
+          <span className={classes.userTitle}>
+            {user?.isAdmin ? 'Administrator' : 'User'}
+          </span>
         </div>
       </div>
       <ul className={classes.list}>
@@ -103,10 +108,17 @@ function Sidebar() {
           </li>
         ))}
       </ul>
-      <button className={classes.logout}>
-        <MdLogout />
-        Logout
-      </button>
+      <form
+        action={async () => {
+          'use server';
+          await signOut({ redirectTo: '/login' });
+        }}
+      >
+        <button type="submit" className={classes.logout}>
+          <MdLogout />
+          Logout
+        </button>
+      </form>
     </div>
   );
 }
