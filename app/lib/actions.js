@@ -4,10 +4,19 @@ import { Product, User } from './models';
 import { connectToDB } from './utils';
 import { redirect } from 'next/navigation';
 import bcrypt from 'bcrypt';
-import { signIn } from '@/auth';
+import { auth, signIn } from '@/auth';
 import { AuthError } from 'next-auth';
 
+const requireAdmin = async () => {
+  const session = await auth();
+  if (!session?.user?.isAdmin) {
+    throw new Error('Not authorized');
+  }
+  return session.user;
+};
+
 export const addUser = async (formData) => {
+  await requireAdmin();
   const { username, email, password, phone, address, isAdmin, isActive } =
     Object.fromEntries(formData);
   try {
@@ -34,6 +43,7 @@ export const addUser = async (formData) => {
 };
 
 export const updateUser = async (formData) => {
+  await requireAdmin();
   const { id, username, email, password, phone, address, isAdmin, isActive } =
     Object.fromEntries(formData);
 
@@ -69,6 +79,7 @@ export const updateUser = async (formData) => {
 };
 
 export const addProduct = async (formData) => {
+  await requireAdmin();
   const { title, desc, price, stock, color, size, cat } =
     Object.fromEntries(formData);
   try {
@@ -93,7 +104,11 @@ export const addProduct = async (formData) => {
 };
 
 export const deleteUser = async (formData) => {
+  const currentUser = await requireAdmin();
   const { id } = Object.fromEntries(formData);
+  if (id === currentUser.id) {
+    throw new Error('You cannot delete yourself');
+  }
   try {
     await connectToDB();
     await User.findByIdAndDelete(id);
@@ -106,6 +121,7 @@ export const deleteUser = async (formData) => {
 };
 
 export const deleteProduct = async (formData) => {
+  await requireAdmin();
   const { id } = Object.fromEntries(formData);
   try {
     await connectToDB();
@@ -119,6 +135,7 @@ export const deleteProduct = async (formData) => {
 };
 
 export const updateProduct = async (formData) => {
+  await requireAdmin();
   const { id, title, desc, price, stock, color, size, cat } =
     Object.fromEntries(formData);
 

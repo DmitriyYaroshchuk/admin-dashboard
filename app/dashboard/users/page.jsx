@@ -6,6 +6,7 @@ import Pagination from '@/app/components/dashboard/pagination/pagination';
 import { fetchUsers } from '@/app/lib/data';
 import { parsePage } from '@/app/lib/pagination';
 import { deleteUser } from '@/app/lib/actions';
+import DeleteButton from '@/app/components/dashboard/deleteButton/deleteButton';
 
 async function UsersPage({ searchParams }) {
   const q = searchParams?.q || '';
@@ -59,12 +60,10 @@ async function UsersPage({ searchParams }) {
                   </Link>
                   <form action={deleteUser}>
                     <input type="hidden" name="id" value={user.id} />
-                    <button
-                      type="submit"
+                    <DeleteButton
                       className={`${classes.button} ${classes.delete}`}
-                    >
-                      Delete
-                    </button>
+                      message={`Delete user "${user.username}"?`}
+                    />
                   </form>
                 </div>
               </td>

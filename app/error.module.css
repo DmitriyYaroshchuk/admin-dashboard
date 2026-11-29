@@ -1,0 +1,36 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  text-align: center;
+}
+
+.text {
+  color: var(--textSoft);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.retry,
+.back {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.retry {
+  background-color: #5d57c9;
+}
+
+.back {
+  background-color: var(--bgSoft);
+}

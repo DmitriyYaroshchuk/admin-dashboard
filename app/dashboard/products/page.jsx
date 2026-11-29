@@ -6,6 +6,7 @@ import { parsePage } from '@/app/lib/pagination';
 import { fetchProducts } from '@/app/lib/data';
 import classes from '@/app/components/dashboard/products/products.module.css';
 import { deleteProduct } from '@/app/lib/actions';
+import DeleteButton from '@/app/components/dashboard/deleteButton/deleteButton';
 
 async function ProductsPage({ searchParams }) {
   const q = searchParams?.q || '';
@@ -59,12 +60,10 @@ async function ProductsPage({ searchParams }) {
                   </Link>
                   <form action={deleteProduct}>
                     <input type="hidden" name="id" value={product.id} />
-                    <button
-                      type="submit"
+                    <DeleteButton
                       className={`${classes.button} ${classes.delete}`}
-                    >
-                      Delete
-                    </button>
+                      message={`Delete product "${product.title}"?`}
+                    />
                   </form>
                 </div>
               </td>
