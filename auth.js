@@ -60,6 +60,7 @@ export const { signIn, signOut, auth } = NextAuth({
         session.user.username = token.username;
         session.user.img = token.img;
         session.user.isAdmin = token.isAdmin;
+        session.user.id = token.sub;
       }
       return session;
     },

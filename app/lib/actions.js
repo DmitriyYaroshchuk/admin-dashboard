@@ -104,8 +104,11 @@ export const addProduct = async (formData) => {
 };
 
 export const deleteUser = async (formData) => {
-  await requireAdmin();
+  const currentUser = await requireAdmin();
   const { id } = Object.fromEntries(formData);
+  if (id === currentUser.id) {
+    throw new Error('You cannot delete yourself');
+  }
   try {
     await connectToDB();
     await User.findByIdAndDelete(id);
